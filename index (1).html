@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bootstrap Copier — One-click Bootstrap 5 Class Library</title>
+<meta name="description" content="Bootstrap 5 installation guide plus every class, component and utility grouped by category. Click any class to copy it.">
+<meta name="author" content="Arafat Ahmed">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060f;--panel:rgba(255,255,255,.035);--panel-solid:#0b0e1a;--text:#e8eaf6;--muted:#8b93b0;
+  --border:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.16);
+  --accent:#8b6cff;--accent2:#22d3ee;--accent-soft:rgba(139,108,255,.14);
+  --chip:rgba(255,255,255,.05);--code:#070914;--code-text:#dfe4ff;--glow:rgba(139,108,255,.35);
+  --aurora-op:1;
+}
+:root[data-theme="light"]{
+  --bg:#f4f5fb;--panel:rgba(255,255,255,.72);--panel-solid:#ffffff;--text:#0f1226;--muted:#5b6385;
+  --border:rgba(15,18,38,.09);--border-strong:rgba(15,18,38,.18);
+  --accent:#6d4aff;--accent2:#0891b2;--accent-soft:rgba(109,74,255,.1);
+  --chip:rgba(15,18,38,.05);--code:#0f1226;--code-text:#e8ebff;--glow:rgba(109,74,255,.28);
+  --aurora-op:.55;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Hind Siliguri",system-ui,-apple-system,"Segoe UI","Noto Sans Bengali",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* aurora background */
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--aurora-op);
+  background:
+   radial-gradient(60% 50% at 12% -5%,rgba(139,108,255,.32),transparent 60%),
+   radial-gradient(50% 40% at 92% 8%,rgba(34,211,238,.2),transparent 60%),
+   radial-gradient(45% 40% at 50% 105%,rgba(236,72,153,.15),transparent 60%);
+  animation:drift 18s ease-in-out infinite alternate}
+.aurora::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%);opacity:.55}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2%,2%,0) scale(1.06)}}
+
+/* header */
+header{position:sticky;top:0;z-index:50;display:flex;gap:12px;align-items:center;padding:12px 20px;
+  background:color-mix(in srgb,var(--panel-solid) 70%,transparent);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid var(--border)}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo{font-weight:800;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-size:15px;box-shadow:0 6px 20px var(--glow)}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.search-wrap{flex:1;min-width:0;position:relative;max-width:620px;margin:0 auto}
+#search{width:100%;padding:11px 48px 11px 16px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--text);font:inherit;font-size:14.5px;outline:none;transition:.2s}
+#search:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft),0 8px 30px var(--glow)}
+#search::placeholder{color:var(--muted)}
+.kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:500 12px "JetBrains Mono",monospace;color:var(--muted);border:1px solid var(--border-strong);border-radius:6px;padding:1px 7px;pointer-events:none}
+.icon-btn{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:12px;padding:9px 13px;cursor:pointer;font-size:15px;transition:.2s}
+.icon-btn:hover{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+#menuBtn{display:none}
+
+/* layout */
+.layout{display:flex;max-width:1440px;margin:0 auto;position:relative;z-index:1}
+nav{width:262px;flex-shrink:0;position:sticky;top:66px;height:calc(100vh - 66px);overflow:auto;padding:22px 14px 22px 20px}
+nav .nav-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:.18s;border:1px solid transparent}
+nav a .ic{width:22px;text-align:center}
+nav a .nm{flex:1}
+nav a small{font:500 11px "JetBrains Mono",monospace;opacity:.7}
+nav a:hover{color:var(--text);background:var(--panel)}
+nav a.active{color:var(--text);background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+main{flex:1;min-width:0;padding:30px 26px 90px}
+
+/* hero */
+.hero{padding:34px 0 38px;text-align:center}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600;color:var(--accent2);border:1px solid color-mix(in srgb,var(--accent2) 40%,transparent);background:color-mix(in srgb,var(--accent2) 10%,transparent);padding:6px 14px;border-radius:99px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px var(--accent2);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h2{font-size:clamp(30px,5vw,54px);line-height:1.08;letter-spacing:-.035em;margin:18px auto 14px;max-width:820px;font-weight:800}
+.hero p{margin:0 auto;max-width:640px;color:var(--muted);font-size:16px}
+.hero p.bn{margin-top:8px;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.stat{min-width:120px;padding:12px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--border);backdrop-filter:blur(10px)}
+.stat b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* groups / sections */
+.group{margin-bottom:46px}
+.group>h2{font-size:26px;letter-spacing:-.025em;margin:0 0 4px;display:flex;align-items:center;gap:12px;font-weight:800}
+.group>h2 .gic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--accent-soft);border:1px solid var(--border)}
+.group>p.gdesc{margin:6px 0 18px;color:var(--muted);font-size:14.5px}
+.section{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px 18px 16px;margin-bottom:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:border-color .25s,box-shadow .25s}
+.section:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));box-shadow:0 10px 40px -18px var(--glow)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.section-head h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+.section-head h3 small{color:var(--muted);font-weight:500;margin-left:8px;font:500 12px "JetBrains Mono",monospace}
+.desc{margin:6px 0 14px;padding-left:12px;border-left:2px solid var(--accent);color:var(--muted);font-size:13.5px;line-height:1.65}
+.copy-all{font:600 12px Inter,sans-serif;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:9px;padding:5px 12px;cursor:pointer;transition:.18s;white-space:nowrap}
+.copy-all:hover{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font:500 12.5px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--chip);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:5px 10px;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s,border-color .2s}
+.chip:hover{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;transform:translateY(-2px);box-shadow:0 8px 20px -6px var(--glow)}
+.chip.copied,.swatch.copied{background:#16a34a!important;color:#fff;border-color:transparent}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:9px}
+.swatch{border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;background:var(--panel-solid);padding:0;text-align:center;font:500 11px "JetBrains Mono",monospace;color:var(--text);transition:transform .15s,box-shadow .2s,border-color .2s}
+.swatch:hover{transform:translateY(-3px) scale(1.04);border-color:var(--accent);box-shadow:0 10px 24px -8px var(--glow)}
+.swatch i{display:block;height:40px}
+.swatch span{display:block;padding:4px 0}
+.color-row{margin-bottom:16px}
+.color-row h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.prefixes{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 6px}
+.prefixes button{border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:99px;padding:5px 14px;font:500 12.5px "JetBrains Mono",monospace;cursor:pointer;transition:.18s}
+.prefixes button:hover{border-color:var(--accent)}
+.prefixes button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:0 6px 18px -6px var(--glow)}
+
+/* install */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button{border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:12px;padding:8px 16px;cursor:pointer;font:600 13.5px Inter,sans-serif;transition:.18s}
+.tabs button:hover{border-color:var(--accent)}
+.tabs button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:0 8px 22px -8px var(--glow)}
+.step{margin-bottom:16px}
+.step h4{margin:0 0 7px;font-size:14px;font-weight:700;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.step h4 em{font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}
+.code{position:relative;background:var(--code);color:var(--code-text);border-radius:13px;padding:14px 84px 14px 16px;font:400 13px/1.7 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;cursor:pointer;border:1px solid var(--border);transition:.2s}
+.code:hover{border-color:var(--accent);box-shadow:0 10px 30px -14px var(--glow)}
+.code::after{content:"Copy";position:absolute;top:10px;right:12px;font:600 11px Inter,sans-serif;background:rgba(255,255,255,.1);color:#fff;border-radius:7px;padding:3px 10px;transition:.2s}
+.code:hover::after{background:var(--accent)}
+.code.copied::after{content:"Copied ✓";background:#16a34a}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.empty{text-align:center;color:var(--muted);padding:80px 0;font-size:16px}
+.results-line{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+
+/* toast */
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(30px);background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:11px 20px;border-radius:99px;font:600 13.5px "JetBrains Mono",monospace;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 14px 40px -10px var(--glow)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* footer */
+.site-footer{position:relative;z-index:1;margin-top:20px;border-top:1px solid var(--border);background:color-mix(in srgb,var(--panel-solid) 60%,transparent);backdrop-filter:blur(14px)}
+.foot-inner{max-width:900px;margin:0 auto;padding:44px 20px 36px;text-align:center}
+.foot-brand{font-weight:800;font-size:20px;letter-spacing:-.02em}
+.foot-inner p{margin:10px 0 0;color:var(--muted);font-size:14px}
+.foot-line{height:1px;width:120px;margin:22px auto;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent)}
+.foot-inner .copy{color:var(--text);font-size:14.5px}
+.foot-inner .small{font-size:12px;max-width:620px;margin-left:auto;margin-right:auto;opacity:.8}
+
+/* custom cursor */
+.cur-dot,.cur-ring,.cur-glow{position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .25s}
+.cursor-on .cur-dot,.cursor-on .cur-ring{opacity:1}
+.cursor-on .cur-glow{opacity:1}
+.cur-dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);z-index:9999;box-shadow:0 0 12px var(--accent2)}
+.cur-ring{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--accent);z-index:9998;transition:opacity .25s,width .22s,height .22s,background .22s,border-color .22s,margin .22s}
+.cur-ring.big{width:58px;height:58px;margin:-11px 0 0 -11px;background:var(--accent-soft);border-color:var(--accent2)}
+.cur-ring.down{width:26px;height:26px;margin:5px 0 0 5px;border-color:var(--accent2)}
+.cur-ring.text{width:4px;height:26px;border-radius:3px;margin:5px 0 0 16px;background:var(--accent2);border-color:transparent}
+.cur-glow{width:560px;height:560px;border-radius:50%;z-index:0;background:radial-gradient(circle,var(--glow),transparent 65%);filter:blur(10px);opacity:0;mix-blend-mode:screen}
+:root[data-theme="light"] .cur-glow{mix-blend-mode:multiply;opacity:.0}
+:root[data-theme="light"].cursor-on .cur-glow{opacity:.5}
+.has-cursor,.has-cursor *{cursor:none!important}
+.has-cursor input{cursor:text!important}
+.ripple{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--accent2);pointer-events:none;z-index:9997;animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(7);opacity:0}}
+.spark{position:fixed;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;pointer-events:none;z-index:9996;background:linear-gradient(135deg,var(--accent),var(--accent2));animation:spk .7s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+
+@media(max-width:900px){
+  #menuBtn{display:block}
+  nav{position:fixed;left:0;top:66px;z-index:60;background:var(--panel-solid);transform:translateX(-105%);transition:.25s;width:274px;border-right:1px solid var(--border);height:calc(100vh - 66px)}
+  nav.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.5)}
+  main{padding:20px 14px 70px}
+  .brand .txt{display:none}
+  .kbd{display:none}
+}
+@media(prefers-reduced-motion:reduce){.aurora{animation:none}.spark,.ripple{display:none}}
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<header>
+  <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <div class="brand"><div class="logo">B</div><span class="txt">Bootstrap <span class="grad">Copier</span></span></div>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search classes… e.g. btn, col-md, d-flex" autocomplete="off">
+    <span class="kbd">/</span>
+  </div>
+  <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+</header>
+<div class="layout">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-brand">Bootstrap <span class="grad">Copier</span></div>
+    <p>Click any class to copy it. Built for developers who love speed.</p>
+    <div class="foot-line"></div>
+    <p class="copy">© <span id="year">2026</span> <strong>Arafat Ahmed</strong>. All rights reserved.</p>
+    <p>Designed &amp; developed by <strong>Arafat Ahmed</strong></p>
+    <p class="small">Bootstrap is an open-source project by the Bootstrap Authors. This site is an independent tool and is not affiliated with or endorsed by the Bootstrap team.</p>
+  </div>
+</footer>
+<div id="toast"></div>
+
+<script>
+/* ---------- Helpers ---------- */
+const P = (prefix, list) => list.map(x => x === '' ? prefix : prefix + '-' + x);
+const range = (a, b, step = 1) => { const r = []; for (let i = a; i <= b; i += step) r.push(String(i)); return r; };
+const BP = ['sm','md','lg','xl','xxl'];
+const BPW = { sm:'≥576px', md:'≥768px', lg:'≥992px', xl:'≥1200px', xxl:'≥1400px' };
+const bpx = (pre, vals) => BP.flatMap(b => vals.map(v => pre + '-' + b + '-' + v));
+const S = (t, d, c) => ({ t, d, c });
+const n05 = range(0, 5);
+const col12 = range(1, 12);
+const THEME = ['primary','secondary','success','danger','warning','info','light','dark'];
+const THEME_HEX = { primary:'#0d6efd', secondary:'#6c757d', success:'#198754', danger:'#dc3545', warning:'#ffc107', info:'#0dcaf0', light:'#f8f9fa', dark:'#212529' };
+
+/* ---------- Installation data: [title, Bengali hint, code] ---------- */
+const INSTALL = [
+  { tab:'CDN (Quick start)', bn:'কোনো ইনস্টল ছাড়াই দুই লাইনে চালু — শিখতে ও দ্রুত প্রোটোটাইপ বানাতে সেরা।', steps:[
+    ['1. Add the CSS to your <head>', 'HTML এর head ট্যাগের ভেতরে স্টাইলশিট লিংক করুন', `<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css" rel="stylesheet">`],
+    ['2. Add the JS bundle before </body>', 'Dropdown, Modal, Tooltip ইত্যাদির জন্য — এই বান্ডেলে Popper আগে থেকেই আছে', `<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/js/bootstrap.bundle.min.js"><\/script>`],
+    ['3. Start using classes', 'এবার যেকোনো Bootstrap ক্লাস ব্যবহার করে দেখুন', `<button type="button" class="btn btn-primary">Hello, Bootstrap!</button>`]
+  ], note:'প্রোডাকশনে নির্দিষ্ট ভার্সন (যেমন 5.3.x) ও integrity (SRI) ব্যবহার করা নিরাপদ।' },
+  { tab:'npm / Package manager', bn:'আধুনিক প্রজেক্টে (Vite, Webpack, Next.js ইত্যাদি) প্যাকেজ হিসেবে ইনস্টল করুন।', steps:[
+    ['1. Install Bootstrap', 'আপনার পছন্দের প্যাকেজ ম্যানেজার দিয়ে ইনস্টল করুন', `npm install bootstrap@5.3 @popperjs/core\n# or\nyarn add bootstrap @popperjs/core\n# or\npnpm add bootstrap @popperjs/core`],
+    ['2. Import the CSS', 'প্রজেক্টের মূল JS ফাইলে (যেমন main.js) CSS ইমপোর্ট করুন', `import 'bootstrap/dist/css/bootstrap.min.css'`],
+    ['3. Import the JavaScript', 'সব কম্পোনেন্ট একসাথে অথবা শুধু দরকারিগুলো ইমপোর্ট করুন', `import * as bootstrap from 'bootstrap'\n\n// or only what you need\nimport { Modal, Tooltip } from 'bootstrap'`],
+    ['4. Enable tooltips (opt-in)', 'Tooltip ও Popover নিজে থেকে চালু হয় না — এই কোড দিয়ে চালু করতে হয়', `const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')\n;[...tooltipTriggerList].forEach(el => new bootstrap.Tooltip(el))`]
+  ]},
+  { tab:'Vite + Sass', bn:'নিজের থিম, কাস্টম রঙ ও ছোট ফাইল সাইজ চাইলে Sass দিয়ে কাস্টমাইজ করুন।', steps:[
+    ['1. Create a project', 'নতুন Vite প্রজেক্ট তৈরি করুন', `npm create vite@latest my-project\ncd my-project`],
+    ['2. Install packages', 'Bootstrap, Popper এবং Sass ইনস্টল করুন', `npm install bootstrap @popperjs/core\nnpm install -D sass`],
+    ['3. Create src/styles.scss', 'আগে নিজের ভ্যারিয়েবল লিখুন, তারপর Bootstrap ইমপোর্ট করুন (ক্রম জরুরি)', `// 1. Override variables first\n$primary: #7952b3;\n$enable-shadows: true;\n$font-family-base: "Inter", system-ui, sans-serif;\n\n// 2. Then import Bootstrap\n@import "bootstrap/scss/bootstrap";`],
+    ['4. Import in main.js', 'SCSS ফাইল ও Bootstrap JS যুক্ত করুন', `import './styles.scss'\nimport * as bootstrap from 'bootstrap'`],
+    ['5. Start the dev server', 'ডেভেলপমেন্ট সার্ভার চালু করুন', `npm run dev`],
+    ['Optional: import only what you need', 'শুধু দরকারি অংশ ইমপোর্ট করলে CSS ফাইল ছোট হয়', `@import "bootstrap/scss/functions";\n@import "bootstrap/scss/variables";\n@import "bootstrap/scss/variables-dark";\n@import "bootstrap/scss/maps";\n@import "bootstrap/scss/mixins";\n@import "bootstrap/scss/utilities";\n\n@import "bootstrap/scss/root";\n@import "bootstrap/scss/reboot";\n@import "bootstrap/scss/containers";\n@import "bootstrap/scss/grid";\n@import "bootstrap/scss/buttons";\n\n@import "bootstrap/scss/helpers";\n@import "bootstrap/scss/utilities/api";`]
+  ], note:'নতুন Sass ভার্সনে @import নিয়ে deprecation warning আসতে পারে — এটি Bootstrap 5 এর জন্য স্বাভাবিক, কাজ ঠিকই করে।' },
+  { tab:'Starter & Examples', bn:'কপি করে সরাসরি বসানোর মতো রেডি টেমপ্লেট ও কম্পোনেন্ট উদাহরণ।', steps:[
+    ['Starter template', 'একটি সম্পূর্ণ HTML পেজ — নতুন প্রজেক্টের শুরুতে এটি বসান', `<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Bootstrap demo</title>\n  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css" rel="stylesheet">\n</head>\n<body>\n  <h1>Hello, world!</h1>\n  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/js/bootstrap.bundle.min.js"><\/script>\n</body>\n</html>`],
+    ['Responsive navbar', 'মোবাইলে হ্যামবার্গার মেনু হয়ে যাওয়া নেভবার', `<nav class="navbar navbar-expand-lg bg-body-tertiary">\n  <div class="container">\n    <a class="navbar-brand" href="#">Brand</a>\n    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">\n      <span class="navbar-toggler-icon"></span>\n    </button>\n    <div class="collapse navbar-collapse" id="mainNav">\n      <ul class="navbar-nav ms-auto">\n        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>\n        <li class="nav-item"><a class="nav-link" href="#">About</a></li>\n        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>\n      </ul>\n    </div>\n  </div>\n</nav>`],
+    ['Responsive card grid', 'মোবাইলে ১টি, ট্যাবলেটে ২টি, ডেস্কটপে ৩টি কার্ড', `<div class="container py-5">\n  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">\n    <div class="col">\n      <div class="card h-100 shadow-sm">\n        <div class="card-body">\n          <h5 class="card-title">Card title</h5>\n          <p class="card-text">Some quick example text.</p>\n          <a href="#" class="btn btn-primary">Go somewhere</a>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>`],
+    ['Modal', 'বাটনে ক্লিক করলে পপআপ খোলে', `<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">Launch modal</button>\n\n<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">\n  <div class="modal-dialog modal-dialog-centered">\n    <div class="modal-content">\n      <div class="modal-header">\n        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>\n        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>\n      </div>\n      <div class="modal-body">Modal body text goes here.</div>\n      <div class="modal-footer">\n        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>\n        <button type="button" class="btn btn-primary">Save changes</button>\n      </div>\n    </div>\n  </div>\n</div>`]
+  ]},
+  { tab:'Icons', bn:'Bootstrap এর অফিসিয়াল আইকন লাইব্রেরি — আলাদাভাবে ইনস্টল করতে হয়।', steps:[
+    ['CDN', 'head ট্যাগে স্টাইলশিট যোগ করুন', `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1/font/bootstrap-icons.min.css">`],
+    ['npm', 'প্যাকেজ হিসেবে ইনস্টল করে CSS ইমপোর্ট করুন', `npm install bootstrap-icons\n\n// in your JS or CSS\nimport 'bootstrap-icons/font/bootstrap-icons.min.css'`],
+    ['Usage', 'আইকনের নাম বসিয়ে ব্যবহার করুন; text-/fs- ক্লাস দিয়ে রঙ ও সাইজ বদলানো যায়', `<i class="bi bi-heart-fill text-danger fs-3"></i>\n<button class="btn btn-primary"><i class="bi bi-download me-2"></i>Download</button>`]
+  ]},
+  { tab:'Dark mode & Custom', bn:'ডার্ক মোড চালু করা এবং CSS ভ্যারিয়েবল দিয়ে রঙ বদলানো।', steps:[
+    ['Enable dark mode', 'html ট্যাগে data-bs-theme বসালেই পুরো সাইট ডার্ক হয়ে যায়', `<html lang="en" data-bs-theme="dark">`],
+    ['Auto-detect the visitor theme', 'ব্যবহারকারীর ডিভাইসের থিম অনুযায়ী নিজে থেকে বদলাবে', `const theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'\ndocument.documentElement.setAttribute('data-bs-theme', theme)`],
+    ['Theme toggle button', 'বাটনে ক্লিক করলে লাইট-ডার্ক বদলায়', `function toggleTheme() {\n  const root = document.documentElement\n  const next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark'\n  root.setAttribute('data-bs-theme', next)\n}`],
+    ['Override colors with CSS variables', 'Sass ছাড়াই শুধু CSS দিয়ে ব্র্যান্ড কালার বসান (rgb ভ্যারিয়েবলও বদলাতে হয়)', `:root {\n  --bs-primary: #7952b3;\n  --bs-primary-rgb: 121, 82, 179;\n  --bs-link-color: #7952b3;\n}`]
+  ]}
+];
+
+/* ---------- Class data (grouped) ---------- */
+const GROUPS = [
+  { id:'layout', title:'Layout & Grid', desc:'পেজের কাঠামো — কন্টেইনার, গ্রিড, কলাম, পজিশন ইত্যাদি। Bootstrap এর ভিত্তি এখান থেকেই শুরু।', sections:[
+    S('Containers', 'পেজের কনটেন্ট ধরে রাখার বক্স। container স্ক্রিন অনুযায়ী নির্দিষ্ট প্রস্থে থামে; container-fluid সবসময় পুরো প্রস্থ নেয়; container-md মানে md থেকে বড় স্ক্রিনে সীমিত।', ['container','container-sm','container-md','container-lg','container-xl','container-xxl','container-fluid']),
+    S('Row & Gutters', 'row কলামগুলোকে একটি সারিতে রাখে। g-* কলামের মাঝের ফাঁক (gutter) ঠিক করে — gx আড়াআড়ি, gy উপর-নিচে। g-0 দিলে ফাঁক থাকে না।', ['row', ...P('g', n05), ...P('gx', n05), ...P('gy', n05)]),
+    S('Row Columns', 'প্রতি সারিতে কয়টি কলাম হবে তা প্যারেন্ট row থেকেই ঠিক করে। যেমন row-cols-md-3 মানে মাঝারি স্ক্রিন থেকে প্রতি সারিতে ৩টি কলাম — কার্ড গ্রিডের জন্য সবচেয়ে সুবিধাজনক।', [...P('row-cols', ['1','2','3','4','5','6','auto']), ...bpx('row-cols', ['1','2','3','4','5','6','auto'])]),
+    S('Columns — Extra small (all screens)', '১২ কলামের গ্রিড। col-6 মানে অর্ধেক প্রস্থ; col শুধু দিলে সব কলাম সমান ভাগ নেয়; col-auto কন্টেন্ট অনুযায়ী জায়গা নেয়। প্রিফিক্সবিহীন ক্লাস সব স্ক্রিনে কাজ করে।', ['col','col-auto', ...P('col', col12)]),
+    ...BP.map(b => S('Columns — ' + b + ' (' + BPW[b] + ')', b + ' (' + BPW[b] + ') স্ক্রিন থেকে বড় ডিভাইসে প্রযোজ্য কলাম ক্লাস। এর নিচের স্ক্রিনে কলামগুলো স্বয়ংক্রিয়ভাবে নিচে নিচে সাজে।', ['col-' + b, 'col-' + b + '-auto', ...col12.map(n => 'col-' + b + '-' + n)])),
+    S('Offset', 'কলামের আগে ফাঁকা কলাম রেখে ডানে ঠেলে দেয়। offset-md-3 মানে md স্ক্রিনে বাম থেকে ৩ কলাম ফাঁক।', [...P('offset', range(0, 11)), ...bpx('offset', range(0, 11))]),
+    S('Position', 'এলিমেন্টের পজিশনিং পদ্ধতি। position-absolute দিলে নিকটতম position-relative প্যারেন্টের ভেতরে যেকোনো জায়গায় বসানো যায়।', ['position-static','position-relative','position-absolute','position-fixed','position-sticky']),
+    S('Top / Bottom / Start / End', 'পজিশন করা এলিমেন্ট কোন দিক থেকে কতটা দূরে থাকবে। top-50 start-50 translate-middle দিলে ঠিক মাঝখানে বসে। start = বাম, end = ডান (RTL সাপোর্টের জন্য)।', ['top-0','top-50','top-100','bottom-0','bottom-50','bottom-100','start-0','start-50','start-100','end-0','end-50','end-100','translate-middle','translate-middle-x','translate-middle-y']),
+    S('Fixed & Sticky', 'fixed-top/bottom পেজের উপরে বা নিচে স্থির করে রাখে; sticky-top স্ক্রল করার সময় উপরে আটকে যায় (সাইডবার বা হেডারের জন্য)।', ['fixed-top','fixed-bottom','sticky-top','sticky-bottom', ...BP.map(b => 'sticky-' + b + '-top'), ...BP.map(b => 'sticky-' + b + '-bottom')]),
+    S('Z-Index', 'কোন এলিমেন্ট অন্যটির ওপরে দেখা যাবে তার স্তর। z-3 সবচেয়ে ওপরে, z-n1 নিচে পাঠায়।', ['z-n1','z-0','z-1','z-2','z-3']),
+    S('Float & Clearfix', 'float ছবি বা বক্সকে বাম-ডানে ভাসায়; clearfix প্যারেন্টকে ভাসমান সন্তানের উচ্চতা ধরে রাখতে সাহায্য করে।', ['float-start','float-end','float-none', ...bpx('float', ['start','end','none']), 'clearfix']),
+    S('Aspect Ratio', 'ভিডিও, iframe বা ছবির অনুপাত ঠিক রাখে — ratio-16x9 ইউটিউব এম্বেডের জন্য বহুল ব্যবহৃত।', ['ratio','ratio-1x1','ratio-4x3','ratio-16x9','ratio-21x9']),
+    S('Stacks & Divider', 'hstack পাশাপাশি, vstack উপর-নিচে আইটেম সাজায় (ছোট ফ্লেক্সবক্স শর্টকাট); vr হলো উল্লম্ব বিভাজক রেখা।', ['hstack','vstack','vr'])
+  ]},
+  { id:'flex', title:'Flexbox', desc:'ফ্লেক্সবক্স ইউটিলিটি — আইটেম সারিবদ্ধ, কেন্দ্রীভূত ও সমান ভাগ করার ক্লাস। প্রতিটির সাথে breakpoint (sm, md, lg…) জুড়ে রেসপন্সিভ করা যায়।', sections:[
+    S('Enable Flex & Direction', 'd-flex দিলে এলিমেন্ট ফ্লেক্স কন্টেইনার হয়। flex-row আড়াআড়ি, flex-column উপর-নিচে সাজায়; flex-md-row মানে md থেকে আড়াআড়ি।', ['d-flex','d-inline-flex','flex-row','flex-row-reverse','flex-column','flex-column-reverse', ...bpx('flex', ['row','row-reverse','column','column-reverse'])]),
+    S('Justify Content', 'মূল অক্ষ বরাবর (আড়াআড়ি) আইটেম সাজায় — justify-content-center মাঝখানে, justify-content-between দুই প্রান্তে।', [...P('justify-content', ['start','end','center','between','around','evenly']), ...bpx('justify-content', ['start','end','center','between','around','evenly'])]),
+    S('Align Items', 'আড়াআড়ির উল্টো দিকে (সাধারণত উপর-নিচে) আইটেম সাজায় — align-items-center দিলে উল্লম্বভাবে মাঝখানে আসে।', [...P('align-items', ['start','end','center','baseline','stretch']), ...bpx('align-items', ['start','end','center','baseline','stretch'])]),
+    S('Align Self', 'পুরো সারির নিয়ম বদলে শুধু একটি আইটেমের অবস্থান ঠিক করে।', [...P('align-self', ['auto','start','end','center','baseline','stretch']), ...bpx('align-self', ['start','end','center','baseline','stretch'])]),
+    S('Align Content', 'একাধিক লাইন (flex-wrap) থাকলে লাইনগুলো কন্টেইনারের ভেতরে কীভাবে সাজবে।', [...P('align-content', ['start','end','center','between','around','stretch']), ...bpx('align-content', ['start','end','center','between','around','stretch'])]),
+    S('Fill, Grow & Shrink', 'flex-fill খালি জায়গা সমানভাবে ভরে; flex-grow-1 বাড়তে দেয়; flex-shrink-0 ছোট হতে দেয় না।', ['flex-fill','flex-grow-0','flex-grow-1','flex-shrink-0','flex-shrink-1', ...bpx('flex', ['fill','grow-0','grow-1','shrink-0','shrink-1'])]),
+    S('Wrap', 'জায়গা না থাকলে আইটেম নিচের লাইনে নামবে কি না তা ঠিক করে।', ['flex-nowrap','flex-wrap','flex-wrap-reverse', ...bpx('flex', ['nowrap','wrap','wrap-reverse'])]),
+    S('Order', 'HTML না বদলিয়ে আইটেমের ক্রম বদলায়। order-first সবার আগে, order-last সবার শেষে পাঠায়।', [...P('order', [...n05, 'first', 'last']), ...bpx('order', [...n05, 'first', 'last'])]),
+    S('Auto Margins', 'ফ্লেক্সের ভেতরে ms-auto দিলে আইটেম ডান দিকে ঠেলে যায়, me-auto দিলে বাম দিকে — নেভবারে খুব কাজে লাগে।', ['ms-auto','me-auto','mx-auto','mt-auto','mb-auto']),
+    S('Gap', 'ফ্লেক্স বা গ্রিডে আইটেমগুলোর মাঝের ফাঁক। row-gap উপর-নিচে, column-gap পাশাপাশি।', [...P('gap', n05), ...P('row-gap', n05), ...P('column-gap', n05), ...bpx('gap', n05)])
+  ]},
+  { id:'display', title:'Display & Visibility', desc:'এলিমেন্ট দেখাবে কি না, কীভাবে দেখাবে এবং কোন স্ক্রিনে লুকাবে — সব এখানে।', sections:[
+    S('Display', 'এলিমেন্টের display ধরন। d-none পুরোপুরি লুকায়, d-block পুরো সারি নেয়, d-grid গ্রিড চালু করে।', ['d-none','d-inline','d-inline-block','d-block','d-grid','d-inline-grid','d-table','d-table-row','d-table-cell','d-flex','d-inline-flex']),
+    S('Responsive Display', 'নির্দিষ্ট স্ক্রিন সাইজ থেকে display বদলায়। d-md-none মানে md থেকে বড় স্ক্রিনে লুকিয়ে যাবে।', bpx('d', ['none','inline','inline-block','block','grid','inline-grid','table','table-row','table-cell','flex','inline-flex'])),
+    S('Show / Hide Recipes', 'কোন স্ক্রিনে দেখাবে আর কোনটিতে লুকাবে — রেডি কম্বিনেশন। একাধিক ক্লাস একসাথে কপি হবে।', ['d-none d-sm-block','d-none d-md-block','d-none d-lg-block','d-none d-xl-block','d-block d-sm-none','d-block d-md-none','d-block d-lg-none','d-block d-xl-none','d-none d-md-block d-lg-none','d-none d-sm-block d-md-none']),
+    S('Print Display', 'প্রিন্ট করার সময় কী দেখাবে বা লুকাবে (যেমন বাটন লুকিয়ে শুধু লেখা প্রিন্ট)।', ['d-print-none','d-print-inline','d-print-inline-block','d-print-block','d-print-grid','d-print-table','d-print-flex','d-print-inline-flex']),
+    S('Visibility', 'invisible লুকায় কিন্তু জায়গা ধরে রাখে (d-none জায়গা ছেড়ে দেয়); visually-hidden চোখে দেখা যায় না কিন্তু স্ক্রিন-রিডার পড়তে পারে।', ['visible','invisible','visually-hidden','visually-hidden-focusable']),
+    S('Overflow', 'কন্টেন্ট বক্সের বাইরে গেলে কী হবে — hidden কেটে দেয়, auto স্ক্রলবার আনে।', ['overflow-auto','overflow-hidden','overflow-visible','overflow-scroll','overflow-x-auto','overflow-x-hidden','overflow-x-visible','overflow-x-scroll','overflow-y-auto','overflow-y-hidden','overflow-y-visible','overflow-y-scroll']),
+    S('Object Fit', 'ছবি বা ভিডিও নিজের বক্সে কীভাবে বসবে — object-fit-cover বক্স ভরে (ক্রপ হয়), contain পুরোটা দেখায়।', [...P('object-fit', ['contain','cover','fill','scale','none']), ...bpx('object-fit', ['contain','cover','fill','scale','none'])]),
+    S('Pointer Events & User Select', 'pe-none দিলে ক্লিক বা হোভার কাজ করে না; user-select-none দিলে লেখা সিলেক্ট করা যায় না।', ['pe-none','pe-auto','user-select-all','user-select-auto','user-select-none']),
+    S('Vertical Align', 'ইনলাইন এলিমেন্ট বা টেবিল সেলের উল্লম্ব অবস্থান ঠিক করে।', ['align-baseline','align-top','align-middle','align-bottom','align-text-bottom','align-text-top'])
+  ]},
+  { id:'spacing', title:'Spacing', desc:'মার্জিন (বাইরের ফাঁক) ও প্যাডিং (ভেতরের ফাঁক)। মান ০–৫, প্রতিটি ধাপ $spacer (১rem) এর গুণিতক।', sections:[
+    S('Margin (all sides)', 'চার দিকেই বাইরের ফাঁক। m-3 = ১rem; m-auto অবশিষ্ট জায়গা ভাগ করে। নেগেটিভ মার্জিন ডিফল্টভাবে বন্ধ।', P('m', [...n05, 'auto'])),
+    S('Margin X / Y', 'mx ডান-বাম দুই দিকে, my উপর-নিচ দুই দিকে। mx-auto দিলে এলিমেন্ট আড়াআড়ি মাঝখানে বসে।', [...P('mx', [...n05, 'auto']), ...P('my', [...n05, 'auto'])]),
+    S('Margin Top / End / Bottom / Start', 'নির্দিষ্ট এক দিকে মার্জিন — mt উপরে, me ডানে, mb নিচে, ms বামে।', [...P('mt', [...n05, 'auto']), ...P('me', [...n05, 'auto']), ...P('mb', [...n05, 'auto']), ...P('ms', [...n05, 'auto'])]),
+    S('Padding (all sides)', 'এলিমেন্টের ভেতরে চার দিকে ফাঁকা জায়গা। p-4 = ১.৫rem।', P('p', n05)),
+    S('Padding X / Y', 'px ডান-বাম, py উপর-নিচ দুই দিকে প্যাডিং দেয়।', [...P('px', n05), ...P('py', n05)]),
+    S('Padding Top / End / Bottom / Start', 'নির্দিষ্ট এক দিকে প্যাডিং।', [...P('pt', n05), ...P('pe', n05), ...P('pb', n05), ...P('ps', n05)]),
+    S('Responsive Spacing (md example)', 'যেকোনো স্পেসিং ক্লাসে breakpoint জুড়ে দিলে সেই স্ক্রিন থেকে প্রযোজ্য হয়। এখানে md এর উদাহরণ; sm, lg, xl, xxl এর জন্য md এর জায়গায় বদলে নিন।', [...P('m-md', [...n05, 'auto']), ...P('mx-md', [...n05, 'auto']), ...P('my-md', [...n05, 'auto']), ...P('p-md', n05), ...P('px-md', n05), ...P('py-md', n05), ...P('mt-md', [...n05, 'auto']), ...P('mb-md', [...n05, 'auto'])])
+  ]},
+  { id:'sizing', title:'Sizing', desc:'প্রস্থ ও উচ্চতা ঠিক করার ক্লাস — প্যারেন্টের শতাংশ বা স্ক্রিনের ভিউপোর্ট অনুযায়ী।', sections:[
+    S('Width', 'প্যারেন্টের কত শতাংশ প্রস্থ নেবে। w-100 পুরো প্রস্থ, w-50 অর্ধেক, w-auto কন্টেন্ট অনুযায়ী।', ['w-25','w-50','w-75','w-100','w-auto']),
+    S('Height', 'প্যারেন্টের কত শতাংশ উচ্চতা নেবে। প্যারেন্টের নির্দিষ্ট উচ্চতা থাকলেই কাজ করে।', ['h-25','h-50','h-75','h-100','h-auto']),
+    S('Max Width / Max Height', 'mw-100 ছবিকে প্যারেন্টের বাইরে যেতে দেয় না; mh-100 উচ্চতা সীমিত করে।', ['mw-100','mh-100']),
+    S('Viewport Width / Height', 'ব্রাউজার উইন্ডোর সাথে মিলিয়ে মাপ। min-vh-100 দিলে সেকশন অন্তত পুরো স্ক্রিনের উচ্চতা পায় (হিরো সেকশনের জন্য)।', ['vw-100','vh-100','min-vw-100','min-vh-100'])
+  ]},
+  { id:'typography', title:'Typography', desc:'লেখার আকার, মোটা-চিকন, অ্যালাইনমেন্ট ও ডেকোরেশন।', sections:[
+    S('Headings', 'h1–h6 ক্লাস দিলে যেকোনো ট্যাগ হেডিংয়ের মতো দেখায় (যেমন <p class="h3">)। display-* আরও বড়, বিজ্ঞাপনী শিরোনামের জন্য।', [...P('h', range(1, 6)), ...P('display', range(1, 6))]),
+    S('Font Size', 'ট্যাগ না বদলিয়ে শুধু লেখার আকার ঠিক করে। fs-1 সবচেয়ে বড়, fs-6 সবচেয়ে ছোট।', P('fs', range(1, 6))),
+    S('Font Weight', 'লেখা কতটা মোটা হবে — fw-light পাতলা, fw-bold মোটা।', ['fw-bold','fw-bolder','fw-semibold','fw-medium','fw-normal','fw-light','fw-lighter']),
+    S('Font Style & Family', 'fst-italic ঢালু লেখা; font-monospace কোডের মতো সমান-চওড়া ফন্ট।', ['fst-italic','fst-normal','font-monospace']),
+    S('Line Height', 'লাইনের মাঝের ফাঁক। lh-1 চাপা, lh-lg খোলামেলা।', ['lh-1','lh-sm','lh-base','lh-lg']),
+    S('Text Align', 'লেখা বাম, মাঝ বা ডানে সাজায়। text-md-center মানে md থেকে মাঝখানে; start/end RTL ভাষার জন্যও কাজ করে।', ['text-start','text-center','text-end', ...bpx('text', ['start','center','end'])]),
+    S('Text Wrap & Overflow', 'text-truncate লম্বা লেখা কেটে ... দেখায়; text-nowrap এক লাইনে রাখে; text-break লম্বা শব্দ ভেঙে দেয়।', ['text-wrap','text-nowrap','text-break','text-truncate']),
+    S('Text Transform & Decoration', 'লেখা বড়-ছোট হাতের করা এবং আন্ডারলাইন/লাইন-থ্রু যোগ বা বাদ দেওয়া।', ['text-lowercase','text-uppercase','text-capitalize','text-decoration-none','text-decoration-underline','text-decoration-line-through']),
+    S('Text Elements', 'lead বড় ভূমিকা-অনুচ্ছেদ; small ছোট লেখা; mark হাইলাইট; blockquote উদ্ধৃতি; list-unstyled বুলেট সরায়; list-inline পাশাপাশি লিস্ট।', ['lead','small','mark','blockquote','blockquote-footer','initialism','list-unstyled','list-inline','list-inline-item','figure','figure-img','figure-caption','text-reset'])
+  ]},
+  { id:'colors', title:'Colors', desc:'টেক্সট, ব্যাকগ্রাউন্ড, বর্ডার, বাটন ও অ্যালার্টের রঙ। প্রিফিক্স বেছে নিন, তারপর রঙে ক্লিক করুন।', custom:'colors' },
+  { id:'backgrounds', title:'Opacity & Links', desc:'রঙের স্বচ্ছতা, গ্রেডিয়েন্ট এবং লিংকের স্টাইল নিয়ন্ত্রণ।', sections:[
+    S('Background Gradient', 'bg-primary এর সাথে bg-gradient যোগ করলে ওপর থেকে নিচে হালকা গ্রেডিয়েন্ট আসে (ডিফল্টে $enable-gradients বন্ধ থাকলেও এই ক্লাস কাজ করে)।', ['bg-gradient']),
+    S('Opacity of Colors', 'রঙ কতটা স্বচ্ছ হবে। bg-opacity-50 ব্যাকগ্রাউন্ড অর্ধেক স্বচ্ছ করে, text-opacity-75 লেখার রঙ হালকা করে।', [...P('bg-opacity', ['10','25','50','75','100']), ...P('text-opacity', ['25','50','75','100']), ...P('border-opacity', ['10','25','50','75','100'])]),
+    S('Link Color & Opacity', 'লিংকের রঙ ও স্বচ্ছতা। link-opacity-50-hover দিলে হোভারে স্বচ্ছতা বদলায়।', [...P('link-opacity', ['10','25','50','75','100']), ...P('link-opacity', ['10','25','50','75','100']).map(x => x + '-hover')]),
+    S('Link Underline', 'লিংকের আন্ডারলাইনের রঙ, দূরত্ব ও স্বচ্ছতা। link-underline-opacity-0 আন্ডারলাইন লুকায়, -hover যোগ করলে শুধু হোভারে।', ['link-underline', ...P('link-underline', THEME), ...P('link-offset', ['1','2','3']), ...P('link-offset', ['1','2','3']).map(x => x + '-hover'), ...P('link-underline-opacity', ['0','10','25','50','75','100']), ...P('link-underline-opacity', ['0','10','25','50','75','100']).map(x => x + '-hover')])
+  ]},
+  { id:'borders', title:'Borders & Radius', desc:'বর্ডার, গোল কোণা ও শ্যাডো — কার্ড, বাটন ও ছবি সাজানোর জন্য।', sections:[
+    S('Border', 'border চার দিকে বর্ডার দেয়; border-top শুধু ওপরে; border-0 বর্ডার সরায়; border-top-0 শুধু একদিকের বর্ডার সরায়।', ['border','border-top','border-end','border-bottom','border-start','border-0','border-top-0','border-end-0','border-bottom-0','border-start-0']),
+    S('Border Width', 'বর্ডারের পুরুত্ব — border-1 সবচেয়ে চিকন, border-5 সবচেয়ে মোটা।', P('border', range(1, 5).concat(['5']))),
+    S('Border Radius', 'কোণা গোল করে। rounded-3 মাঝারি গোল, rounded-circle বৃত্ত (সমান প্রস্থ-উচ্চতা হলে), rounded-pill ক্যাপসুল আকার।', ['rounded','rounded-0','rounded-1','rounded-2','rounded-3','rounded-4','rounded-5','rounded-circle','rounded-pill']),
+    S('Border Radius (specific sides)', 'শুধু নির্দিষ্ট দিকের কোণা গোল করে — যেমন rounded-top-3 ওপরের দুই কোণা।', ['top','end','bottom','start'].flatMap(s => ['rounded-' + s, ...P('rounded-' + s, [...n05, 'circle', 'pill'])]))
+  ]},
+  { id:'effects', title:'Shadows & Opacity', desc:'ছায়া, স্বচ্ছতা ও ফোকাস রিং।', sections:[
+    S('Box Shadow', 'এলিমেন্টের চারপাশে ছায়া। shadow-sm হালকা, shadow-lg গভীর; shadow-none ছায়া সরায়।', ['shadow-none','shadow-sm','shadow','shadow-lg']),
+    S('Opacity', 'পুরো এলিমেন্টের স্বচ্ছতা। opacity-0 অদৃশ্য, opacity-50 অর্ধেক স্বচ্ছ।', P('opacity', ['0','25','50','75','100'])),
+    S('Focus Ring', 'ফোকাস করলে চারপাশে রঙিন রিং দেখায় — কীবোর্ড ব্যবহারকারীদের জন্য অ্যাক্সেসিবিলিটি সহায়ক।', ['focus-ring', ...P('focus-ring', THEME)])
+  ]},
+  { id:'buttons', title:'Buttons, Alerts & Badges', desc:'বাটন, নোটিফিকেশন বক্স ও ছোট ট্যাগ। রঙের ক্লাস পাবেন Colors সেকশনে।', sections:[
+    S('Button Base & Variants', 'btn সব বাটনের ভিত্তি। এর সাথে রঙের ক্লাস (btn-primary) যোগ করতে হয়। btn-link দেখতে লিংকের মতো।', ['btn', ...P('btn', THEME), 'btn-link', ...P('btn-outline', THEME)]),
+    S('Button Size & State', 'btn-lg বড়, btn-sm ছোট; active চাপা অবস্থা; disabled নিষ্ক্রিয়; d-grid gap-2 এর ভেতরে রাখলে পুরো প্রস্থ নেয়।', ['btn-lg','btn-sm','active','disabled','w-100','btn-check','btn-close']),
+    S('Button Groups & Toolbars', 'কয়েকটি বাটন জোড়া লাগিয়ে একটি গ্রুপ বানায়। btn-group-vertical উপর-নিচে সাজায়।', ['btn-group','btn-group-lg','btn-group-sm','btn-group-vertical','btn-toolbar','dropdown-toggle-split']),
+    S('Alerts', 'নোটিফিকেশন বা সতর্কবার্তার বক্স। alert-dismissible ও বন্ধ-বাটন (btn-close) দিলে ব্যবহারকারী বন্ধ করতে পারে।', ['alert', ...P('alert', THEME), 'alert-dismissible','alert-link','alert-heading','fade','show']),
+    S('Badges', 'ছোট লেবেল বা কাউন্টার। rounded-pill গোল আকার দেয়; ঘণ্টার আইকনের কোণায় বসাতে position-absolute top-0 start-100 translate-middle ব্যবহার হয়।', ['badge','rounded-pill', ...P('text-bg', THEME), 'position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger'])
+  ]},
+  { id:'cards', title:'Cards & Media', desc:'কার্ড, ছবি, ক্যারোসেল ও প্লেসহোল্ডার — কনটেন্ট সাজানোর ব্লক।', sections:[
+    S('Card', 'ছবি, শিরোনাম ও লেখা রাখার বক্স। h-100 দিলে একই সারির সব কার্ড সমান উচ্চতা পায়।', ['card','card-body','card-title','card-subtitle','card-text','card-link','card-header','card-footer','card-img','card-img-top','card-img-bottom','card-img-overlay','card-group','card-header-tabs','card-header-pills','h-100']),
+    S('Images', 'img-fluid ছবিকে রেসপন্সিভ করে (স্ক্রিনের চেয়ে বড় হয় না); img-thumbnail বর্ডারসহ থাম্বনেইল; rounded ও rounded-circle দিয়ে আকার বদলানো যায়।', ['img-fluid','img-thumbnail','rounded','rounded-circle','float-start','mx-auto d-block','object-fit-cover']),
+    S('Carousel', 'ছবির স্লাইডশো। data-bs-ride="carousel" দিলে নিজে থেকে চলে; carousel-fade স্লাইডকে ফেড ইফেক্টে বদলায়।', ['carousel','slide','carousel-fade','carousel-inner','carousel-item','active','carousel-caption','carousel-indicators','carousel-control-prev','carousel-control-next','carousel-control-prev-icon','carousel-control-next-icon']),
+    S('Placeholders (skeleton)', 'কন্টেন্ট লোড হওয়ার আগে ধূসর স্কেলিটন বক্স দেখায়। placeholder-glow বা placeholder-wave দিলে অ্যানিমেশন হয়।', ['placeholder','placeholder-glow','placeholder-wave','placeholder-lg','placeholder-sm','placeholder-xs','col-6 placeholder'])
+  ]},
+  { id:'navigation', title:'Navigation', desc:'নেভবার, ট্যাব, ড্রপডাউন, ব্রেডক্রাম্ব, পেজিনেশন ও অফক্যানভাস।', sections:[
+    S('Navbar', 'পেজের উপরের মেনুবার। navbar-expand-lg মানে lg থেকে বড় স্ক্রিনে মেনু খোলা থাকে, ছোট স্ক্রিনে হ্যামবার্গার হয়ে যায়।', ['navbar','navbar-expand','navbar-expand-sm','navbar-expand-md','navbar-expand-lg','navbar-expand-xl','navbar-expand-xxl','navbar-brand','navbar-nav','navbar-nav-scroll','navbar-text','navbar-toggler','navbar-toggler-icon','navbar-collapse','collapse','bg-body-tertiary','fixed-top','sticky-top']),
+    S('Nav & Tabs', 'nav লিংকের সারি বানায়। nav-tabs ট্যাব-ডিজাইন, nav-pills বাটন-ডিজাইন দেয়; tab-content ও tab-pane দিয়ে ট্যাবের কনটেন্ট দেখানো হয়।', ['nav','nav-item','nav-link','nav-tabs','nav-pills','nav-underline','nav-fill','nav-justified','flex-column','tab-content','tab-pane','fade','show','active','disabled']),
+    S('Dropdown', 'বাটনে ক্লিক করলে খোলা মেনু। dropup উপরে, dropend ডানে, dropstart বামে খোলে; dropdown-menu-end মেনুকে ডান প্রান্তে মিলায়।', ['dropdown','dropdown-center','dropup','dropup-center','dropend','dropstart','dropdown-toggle','dropdown-toggle-split','dropdown-menu','dropdown-menu-end','dropdown-menu-start','dropdown-menu-dark','dropdown-item','dropdown-item-text','dropdown-divider','dropdown-header', ...bpx('dropdown-menu', ['start','end'])]),
+    S('Breadcrumb', 'বর্তমান পেজ সাইটের কোথায় আছে তার পথ দেখায় (Home / Library / Data)।', ['breadcrumb','breadcrumb-item','active']),
+    S('Pagination', 'পেজ নম্বরের সারি (১ ২ ৩ …)। pagination-lg/sm আকার বদলায়।', ['pagination','page-item','page-link','pagination-lg','pagination-sm','active','disabled']),
+    S('Offcanvas', 'পাশ থেকে স্লাইড করে আসা প্যানেল (মোবাইল মেনু বা সাইডবারের জন্য)। offcanvas-lg মানে lg থেকে বড় স্ক্রিনে সাধারণ কনটেন্ট হয়ে যায়।', ['offcanvas','offcanvas-start','offcanvas-end','offcanvas-top','offcanvas-bottom','offcanvas-header','offcanvas-title','offcanvas-body','offcanvas-backdrop', ...BP.map(b => 'offcanvas-' + b)])
+  ]},
+  { id:'overlays', title:'Modals, Accordion & Toasts', desc:'পপআপ, ভাঁজ-হওয়া কনটেন্ট ও ক্ষণস্থায়ী নোটিফিকেশন। বেশিরভাগই JavaScript বান্ডেল লাগে।', sections:[
+    S('Modal', 'পেজের ওপরে ভেসে ওঠা পপআপ। modal-dialog-centered মাঝখানে আনে; modal-lg/xl বড় করে; modal-fullscreen পুরো স্ক্রিন জুড়ে খোলে।', ['modal','fade','show','modal-dialog','modal-dialog-centered','modal-dialog-scrollable','modal-content','modal-header','modal-title','modal-body','modal-footer','modal-sm','modal-lg','modal-xl','modal-fullscreen', ...BP.map(b => 'modal-fullscreen-' + b + '-down'), 'modal-backdrop']),
+    S('Accordion', 'শিরোনামে ক্লিক করলে কনটেন্ট খোলে-বন্ধ হয় (FAQ এর জন্য)। accordion-flush বর্ডার ও গোল কোণা সরিয়ে হালকা করে।', ['accordion','accordion-flush','accordion-item','accordion-header','accordion-button','collapsed','accordion-collapse','collapse','show','accordion-body']),
+    S('Collapse', 'যেকোনো কনটেন্ট বাটনের ক্লিকে ভাঁজ করা বা খোলা। collapse-horizontal আড়াআড়ি ভাঁজ করে।', ['collapse','collapsing','collapse-horizontal','show']),
+    S('Toasts', 'কোণায় ভেসে ওঠা ছোট নোটিফিকেশন যা নিজে থেকে মিলিয়ে যায়। toast-container দিয়ে অবস্থান ঠিক করা হয়।', ['toast','toast-container','toast-header','toast-body','position-fixed bottom-0 end-0 p-3','align-items-center','fade','show','hide'])
+  ]},
+  { id:'forms', title:'Forms', desc:'ইনপুট, সিলেক্ট, চেকবক্স, ভ্যালিডেশন ও ইনপুট-গ্রুপ।', sections:[
+    S('Form Controls', 'form-control টেক্সট ইনপুট ও টেক্সটএরিয়াকে সুন্দর করে। form-label লেবেল, form-text নিচের সাহায্যকারী লেখা।', ['form-label','form-control','form-control-lg','form-control-sm','form-control-plaintext','form-control-color','form-text','form-floating','col-form-label','col-form-label-lg','col-form-label-sm']),
+    S('Select & Range', 'form-select ড্রপডাউন সিলেক্টের স্টাইল; form-range স্লাইডার।', ['form-select','form-select-lg','form-select-sm','form-range']),
+    S('Checks, Radios & Switches', 'চেকবক্স, রেডিও ও অন/অফ সুইচ। form-check-inline পাশাপাশি রাখে; form-switch চেকবক্সকে সুইচ বানায়।', ['form-check','form-check-input','form-check-label','form-check-inline','form-check-reverse','form-switch','btn-check']),
+    S('Input Group', 'ইনপুটের আগে বা পরে টেক্সট, আইকন বা বাটন জুড়ে দেয় (যেমন @ চিহ্ন বা সার্চ বাটন)।', ['input-group','input-group-text','input-group-lg','input-group-sm','has-validation']),
+    S('Validation', 'ফর্মের সঠিক বা ভুল অবস্থা দেখায়। needs-validation দিয়ে ফর্ম চিহ্নিত করে JS এ was-validated বসানো হয়; is-invalid ও invalid-feedback দিয়ে ম্যানুয়ালি ত্রুটি দেখানো যায়।', ['needs-validation','was-validated','is-valid','is-invalid','valid-feedback','invalid-feedback','valid-tooltip','invalid-tooltip']),
+    S('Form Layout Helpers', 'ফর্ম সাজানোর কাজের কিছু কম্বিনেশন — গ্রিডে ফর্ম, সারিতে ইনপুট।', ['row g-3','col-md-6','col-12','col-auto','mb-3','d-grid gap-2','form-floating mb-3'])
+  ]},
+  { id:'tables', title:'Tables, Lists & Progress', desc:'টেবিল, লিস্ট গ্রুপ, প্রগ্রেস বার ও স্পিনার।', sections:[
+    S('Tables', 'table সাধারণ টেবিল সাজায়। table-striped জেব্রা-দাগ, table-hover হোভারে হাইলাইট, table-responsive ছোট স্ক্রিনে আড়াআড়ি স্ক্রল দেয়।', ['table','table-striped','table-striped-columns','table-hover','table-bordered','table-borderless','table-sm','table-active','table-group-divider','table-responsive', ...BP.map(b => 'table-responsive-' + b), 'caption-top','align-middle','text-center']),
+    S('List Group', 'আইটেমের লিস্ট বক্স (মেনু বা তালিকার জন্য)। list-group-item-action হোভার ও ক্লিক ইফেক্ট দেয়; list-group-flush বর্ডার সরায়।', ['list-group','list-group-item','list-group-item-action','list-group-flush','list-group-numbered','list-group-horizontal', ...BP.map(b => 'list-group-horizontal-' + b), 'active','disabled']),
+    S('Progress', 'অগ্রগতি দেখানোর বার। progress-bar-striped ডোরাকাটা, progress-bar-animated চলমান অ্যানিমেশন দেয়।', ['progress','progress-bar','progress-bar-striped','progress-bar-animated','progress-stacked']),
+    S('Spinners', 'লোডিং চিহ্ন। spinner-border ঘোরা বৃত্ত, spinner-grow ধুকধুক করা বিন্দু; -sm দিলে ছোট। screen-reader এর জন্য ভেতরে visually-hidden লেখা রাখুন।', ['spinner-border','spinner-border-sm','spinner-grow','spinner-grow-sm','visually-hidden'])
+  ]},
+  { id:'attributes', title:'Data Attributes & JS', desc:'JavaScript না লিখেই HTML অ্যাট্রিবিউট দিয়ে কম্পোনেন্ট চালানো, এবং JS API ও ইভেন্ট।', sections:[
+    S('data-bs-toggle', 'কোন ধরনের কম্পোনেন্ট খুলবে/বদলাবে তা ঠিক করে — বাটন বা লিংকে বসাতে হয়।', ['data-bs-toggle="collapse"','data-bs-toggle="dropdown"','data-bs-toggle="modal"','data-bs-toggle="offcanvas"','data-bs-toggle="tab"','data-bs-toggle="pill"','data-bs-toggle="tooltip"','data-bs-toggle="popover"','data-bs-toggle="button"']),
+    S('Target, Dismiss & Parent', 'data-bs-target কোন এলিমেন্টকে নিয়ন্ত্রণ করবে তা বলে (#id দিয়ে); data-bs-dismiss বন্ধ করে; data-bs-parent অ্যাকর্ডিয়নে একবারে একটি খোলা রাখে।', ['data-bs-target="#id"','data-bs-dismiss="modal"','data-bs-dismiss="alert"','data-bs-dismiss="toast"','data-bs-dismiss="offcanvas"','data-bs-parent="#accordionId"']),
+    S('Modal / Offcanvas Options', 'ব্যাকড্রপে ক্লিক বা Esc চাপলে বন্ধ হবে কি না, স্ক্রল চলবে কি না — এসব নিয়ন্ত্রণ।', ['data-bs-backdrop="static"','data-bs-backdrop="false"','data-bs-keyboard="false"','data-bs-scroll="true"','tabindex="-1"','aria-hidden="true"','aria-labelledby="id"','aria-controls="id"','aria-expanded="false"']),
+    S('Tooltip & Popover', 'হোভারে বা ক্লিকে ছোট বক্সে তথ্য দেখায়। এগুলো JS দিয়ে চালু করে নিতে হয় (Install এর npm ট্যাবে কোড আছে)।', ['data-bs-placement="top"','data-bs-placement="bottom"','data-bs-placement="left"','data-bs-placement="right"','data-bs-title="Tooltip text"','data-bs-content="Popover body"','data-bs-trigger="hover focus"','data-bs-html="true"','data-bs-custom-class="custom-tooltip"']),
+    S('Carousel & Scrollspy', 'ক্যারোসেল নিজে থেকে চালানো, স্লাইড বদলানো এবং স্ক্রল অনুযায়ী নেভিগেশন হাইলাইট করা।', ['data-bs-ride="carousel"','data-bs-ride="true"','data-bs-interval="3000"','data-bs-slide="prev"','data-bs-slide="next"','data-bs-slide-to="0"','data-bs-pause="hover"','data-bs-spy="scroll"','data-bs-target="#navbar"','data-bs-smooth-scroll="true"','data-bs-offset="0"']),
+    S('Theme', 'ডার্ক মোড চালু করে। সম্পূর্ণ পেজ বা শুধু একটি কম্পোনেন্টের জন্য আলাদাভাবে বসানো যায়।', ['data-bs-theme="dark"','data-bs-theme="light"','data-bs-theme="auto"']),
+    S('JavaScript API', 'JS দিয়ে কম্পোনেন্ট নিয়ন্ত্রণ — getOrCreateInstance একই এলিমেন্টের জন্য ডুপ্লিকেট ইনস্ট্যান্স বানায় না।', ['new bootstrap.Modal("#myModal")','bootstrap.Modal.getOrCreateInstance(el)','.show()','.hide()','.toggle()','.dispose()','new bootstrap.Toast(el).show()','new bootstrap.Tooltip(el)','new bootstrap.Popover(el)','new bootstrap.Collapse(el)','new bootstrap.Offcanvas(el)','new bootstrap.Carousel(el)','new bootstrap.Dropdown(el)','new bootstrap.Tab(el).show()','bootstrap.Tooltip.getInstance(el)']),
+    S('Events', 'কম্পোনেন্টের অবস্থা বদলালে ইভেন্ট ছোড়ে — show আগে, shown অ্যানিমেশন শেষে; hide ও hidden একইভাবে।', ['show.bs.modal','shown.bs.modal','hide.bs.modal','hidden.bs.modal','show.bs.collapse','shown.bs.collapse','hide.bs.collapse','hidden.bs.collapse','show.bs.dropdown','shown.bs.dropdown','show.bs.offcanvas','shown.bs.offcanvas','hidden.bs.offcanvas','show.bs.tab','shown.bs.tab','slide.bs.carousel','slid.bs.carousel','show.bs.toast','hidden.bs.toast'])
+  ]},
+  { id:'patterns', title:'Ready-made Patterns', desc:'বাস্তব প্রজেক্টে সবচেয়ে বেশি কাজে লাগে এমন ক্লাস-কম্বিনেশন। ক্লিক করলে সব ক্লাস একসাথে কপি হবে।', sections:[
+    S('Centering', 'যেকোনো কিছু মাঝখানে আনার সবচেয়ে প্রচলিত কয়েকটি উপায়।', ['d-flex justify-content-center align-items-center min-vh-100','d-flex justify-content-center align-items-center','position-absolute top-50 start-50 translate-middle','mx-auto','text-center mx-auto']),
+    S('Page Structure', 'কন্টেইনার, সেকশন স্পেসিং ও স্টিকি ফুটারের জন্য ক্লাস।', ['container py-5','container-fluid px-0','container my-5','d-flex flex-column min-vh-100','mt-auto','py-5 bg-body-tertiary','border-bottom','sticky-top bg-body shadow-sm']),
+    S('Responsive Grids', 'স্ক্রিন সাইজ অনুযায়ী বদলে যাওয়া লেআউটের রেডি কম্বিনেশন।', ['col-12 col-md-6 col-lg-4','col-12 col-md-6','col-6 col-md-3','row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4','row row-cols-2 row-cols-md-4 g-3','d-flex flex-column flex-md-row','d-flex flex-column flex-lg-row gap-3','order-2 order-md-1','order-1 order-md-2','text-center text-md-start','mb-3 mb-md-0']),
+    S('Buttons & Cards', 'আধুনিক দেখতে বাটন ও কার্সের কম্বিনেশন।', ['btn btn-primary btn-lg px-4','btn btn-outline-secondary rounded-pill','btn btn-primary w-100','d-grid gap-2 d-md-block','card h-100 border-0 shadow-sm rounded-4','card-body p-4','img-fluid rounded shadow','ratio ratio-16x9','d-flex align-items-center gap-2','d-flex justify-content-between align-items-center']),
+    S('Accessibility & Text', 'ছোট কিন্তু গুরুত্বপূর্ণ সহায়ক কম্বিনেশন।', ['visually-hidden-focusable','text-truncate','text-body-secondary','text-bg-primary p-3','fw-semibold text-uppercase small','lead text-body-secondary','stretched-link','text-decoration-none','link-body-emphasis link-offset-2 link-underline-opacity-25 link-underline-opacity-75-hover'])
+  ]},
+  { id:'variables', title:'CSS & Sass Variables', desc:'কোড দিয়ে থিম কাস্টমাইজ করার ভ্যারিয়েবল। CSS ভ্যারিয়েবল রানটাইমে বদলানো যায়; Sass ভ্যারিয়েবল বিল্ডের সময় কাজ করে।', sections:[
+    S('Theme Color Variables (CSS)', 'রঙ বদলাতে :root এ এগুলো ওভাররাইট করুন। প্রতিটি রঙের একটি -rgb ভ্যারিয়েবলও আছে যা অপাসিটির জন্য দরকার।', [...THEME.map(n => '--bs-' + n), ...THEME.map(n => '--bs-' + n + '-rgb'), '--bs-primary-bg-subtle','--bs-primary-border-subtle','--bs-primary-text-emphasis']),
+    S('Body & Surface Variables (CSS)', 'পুরো সাইটের লেখা, ব্যাকগ্রাউন্ড, বর্ডার ও লিংকের ডিফল্ট রঙ।', ['--bs-body-color','--bs-body-bg','--bs-body-font-family','--bs-body-font-size','--bs-body-font-weight','--bs-body-line-height','--bs-emphasis-color','--bs-secondary-color','--bs-secondary-bg','--bs-tertiary-color','--bs-tertiary-bg','--bs-heading-color','--bs-link-color','--bs-link-hover-color','--bs-code-color','--bs-highlight-bg']),
+    S('Border, Shadow & Layout Variables (CSS)', 'কোণা, বর্ডার, ছায়া ও গ্রিডের গাটারের মান।', ['--bs-border-width','--bs-border-style','--bs-border-color','--bs-border-radius','--bs-border-radius-sm','--bs-border-radius-lg','--bs-border-radius-xl','--bs-border-radius-xxl','--bs-border-radius-pill','--bs-box-shadow','--bs-box-shadow-sm','--bs-box-shadow-lg','--bs-gutter-x','--bs-gutter-y','--bs-font-sans-serif','--bs-font-monospace','--bs-focus-ring-width','--bs-focus-ring-color']),
+    S('Sass Theme Variables', '@import "bootstrap" এর আগে এগুলো লিখে থিম বদলান (Vite + Sass ট্যাবে উদাহরণ আছে)।', ['$primary','$secondary','$success','$danger','$warning','$info','$light','$dark','$body-bg','$body-color','$link-color','$font-family-base','$font-size-base','$headings-font-weight','$border-radius','$border-width','$spacer','$grid-gutter-width','$container-max-widths','$grid-breakpoints']),
+    S('Sass Feature Switches', 'Bootstrap এর কোন ফিচার চালু বা বন্ধ থাকবে তা ঠিক করে — যা বন্ধ করবেন তার CSS বাদ যাবে, ফাইল ছোট হবে।', ['$enable-shadows: true','$enable-gradients: true','$enable-rounded: false','$enable-transitions: false','$enable-grid-classes: false','$enable-cssgrid: true','$enable-negative-margins: true','$enable-dark-mode: false','$enable-important-utilities: false'])
+  ]}
+];
+
+const GICON = { layout:'🧱', flex:'🧩', display:'🖥️', spacing:'📏', sizing:'📐', typography:'🔤', colors:'🎨', backgrounds:'🌫️', borders:'🔲', effects:'✨', buttons:'🔘', cards:'🃏', navigation:'🧭', overlays:'🪟', forms:'📝', tables:'📋', attributes:'⚙️', patterns:'🚀', variables:'🧪' };
+
+/* ---------- Colors (Bootstrap 5.3 palette) ---------- */
+const mixHex = (a, b, wb) => {
+  const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const A = p(a), B = p(b);
+  return '#' + A.map((v, i) => Math.round(v * (1 - wb) + B[i] * wb).toString(16).padStart(2, '0')).join('');
+};
+const tint = (hex, pct) => mixHex(hex, '#ffffff', pct / 100);
+const shade = (hex, pct) => mixHex(hex, '#000000', pct / 100);
+
+const COLOR_PREFIXES = [
+  { p:'text',  sfx:['', '-emphasis'], extra:[['body','#212529'],['body-emphasis','#000000'],['body-secondary','#6c757d'],['body-tertiary','#adb5bd'],['white','#ffffff'],['black','#000000']],
+    d:'লেখার রঙ। -emphasis সংস্করণ গাঢ়, ডার্ক মোডে নিজে থেকে হালকা হয়ে যায়; text-body-secondary হালকা ধূসর লেখার জন্য।' },
+  { p:'bg',    sfx:['', '-subtle'], extra:[['body','#ffffff'],['body-secondary','#e9ecef'],['body-tertiary','#f8f9fa'],['white','#ffffff'],['black','#000000'],['transparent',null]],
+    d:'ব্যাকগ্রাউন্ডের রঙ। -subtle সংস্করণ খুব হালকা (কার্ড বা নোটিসের জন্য সুন্দর); bg-body পেজের মূল ব্যাকগ্রাউন্ডের সাথে মিলে থাকে।' },
+  { p:'border', sfx:['', '-subtle'], extra:[['white','#ffffff'],['black','#000000']],
+    d:'বর্ডারের রঙ। border ক্লাসের সাথে একত্রে ব্যবহার করুন, যেমন border border-primary।' },
+  { p:'text-bg', d:'ব্যাকগ্রাউন্ড ও তার সাথে মানানসই লেখার রঙ একসাথে বসায় — ব্যাজ ও কার্ডের জন্য আদর্শ।' },
+  { p:'btn', d:'বাটনের রঙ। btn ক্লাসের সাথে একত্রে বসান।' },
+  { p:'btn-outline', d:'শুধু বর্ডারওয়ালা (ফাঁকা) বাটন — হোভারে রঙ ভরে যায়।' },
+  { p:'alert', tone:'subtle', d:'অ্যালার্ট বক্সের রঙ। alert ক্লাসের সাথে বসান।' },
+  { p:'table', tone:'subtle', d:'টেবিল বা সারির রঙ — table-primary পুরো টেবিলে, tr বা td তে একক সারিতেও দেওয়া যায়।' },
+  { p:'list-group-item', tone:'subtle', d:'লিস্ট গ্রুপের আইটেমের রঙ।' },
+  { p:'link', extra:[['body-emphasis','#000000']], d:'লিংকের রঙ। হোভারে রঙ নিজে থেকে একটু গাঢ় হয়।' }
+];
+function colorOf(def, name, sfx) {
+  const base = THEME_HEX[name];
+  if (sfx === '-emphasis') return shade(base, 60);
+  if (sfx === '-subtle') return tint(base, 80);
+  return def.tone === 'subtle' ? tint(base, 80) : base;
+}
+function colorItems(def) {
+  const out = [];
+  THEME.forEach(n => (def.sfx || ['']).forEach(s => out.push([def.p + '-' + n + s, colorOf(def, n, s)])));
+  (def.extra || []).forEach(e => out.push([def.p + '-' + e[0], e[1]]));
+  return out;
+}
+const COLOR_COUNT = COLOR_PREFIXES.reduce((a, d) => a + colorItems(d).length, 0);
+
+const PALETTE_BASE = { blue:'#0d6efd', indigo:'#6610f2', purple:'#6f42c1', pink:'#d63384', red:'#dc3545', orange:'#fd7e14', yellow:'#ffc107', green:'#198754', teal:'#20c997', cyan:'#0dcaf0' };
+const GRAY = { '100':'#f8f9fa', '200':'#e9ecef', '300':'#dee2e6', '400':'#ced4da', '500':'#adb5bd', '600':'#6c757d', '700':'#495057', '800':'#343a40', '900':'#212529' };
+function paletteShades(name) {
+  if (name === 'gray') return Object.keys(GRAY).map(k => [k, GRAY[k]]);
+  const b = PALETTE_BASE[name];
+  return [['100', tint(b, 80)], ['200', tint(b, 60)], ['300', tint(b, 40)], ['400', tint(b, 20)], ['500', b], ['600', shade(b, 20)], ['700', shade(b, 40)], ['800', shade(b, 60)], ['900', shade(b, 80)]];
+}
+const PALETTE_NAMES = [...Object.keys(PALETTE_BASE), 'gray'];
+
+/* ---------- Render: hero & colors ---------- */
+function totalClasses() {
+  let n = COLOR_COUNT;
+  GROUPS.forEach(g => { if (g.sections) g.sections.forEach(s => n += s.c.length); });
+  return n;
+}
+function renderHero() {
+  const stat = (b, s) => el('div', { class:'stat' }, [el('b', { text:b }), el('span', { text:s })]);
+  const hero = el('section', { class:'hero' });
+  hero.innerHTML = '<span class="badge"><i></i>Bootstrap 5.3 · Components, Utilities &amp; JS</span>' +
+    '<h2>Every <span class="grad">Bootstrap</span> class, one click away.</h2>' +
+    '<p>Installation guides plus every class, component, utility and data attribute organised by group. Click any item to copy it instantly.</p>' +
+    '<p class="bn">প্রতিটি ক্লাসের ওপর ক্লিক করলেই কপি হয়ে যাবে — আর প্রতিটি সেকশনের কাজ বাংলায় বুঝিয়ে দেওয়া আছে।</p>';
+  hero.appendChild(el('div', { class:'stats' }, [
+    stat(totalClasses().toLocaleString() + '+', 'Classes & snippets'),
+    stat(String(GROUPS.length), 'Groups'),
+    stat(String(INSTALL.length), 'Install methods'),
+    stat('1-click', 'Copy')
+  ]));
+  return hero;
+}
+
+function swatch(copy, color, label) {
+  const i = el('i', { style: color ? 'background:' + color : 'background:repeating-conic-gradient(#999 0 25%,#ddd 0 50%) 0 0/12px 12px' });
+  const s = el('button', { class:'swatch', title:copy }, [i, el('span', { text:label })]);
+  s.addEventListener('click', () => { copyText(copy); flash(s); });
+  return s;
+}
+
+function renderColors(q) {
+  const wrap = el('div');
+  let any = false;
+
+  /* 1) Utility colour classes */
+  const card = el('div', { class:'section' });
+  let items, title, desc;
+  if (q) {
+    items = [];
+    COLOR_PREFIXES.forEach(def => colorItems(def).forEach(it => { if (it[0].includes(q)) items.push(it); }));
+    title = 'Matching colour classes';
+    desc = 'নিচের কোনো রঙে ক্লিক করলে ক্লাসটি কপি হবে।';
+  } else {
+    const def = COLOR_PREFIXES.find(d => d.p === colorPrefix) || COLOR_PREFIXES[0];
+    items = colorItems(def);
+    title = 'Prefix: ' + def.p + '-';
+    desc = def.d + ' নিচের প্রিফিক্স বদলে অন্য ধরনের রঙের ক্লাস পাবেন।';
+  }
+  if (items.length || !q) {
+    any = any || items.length > 0;
+    card.appendChild(el('div', { class:'section-head' }, [el('h3', { text:title }, [el('small', { text:'(' + items.length + ')' })])]));
+    card.appendChild(el('p', { class:'desc', text:desc }));
+    if (!q) {
+      const pre = el('div', { class:'prefixes' });
+      COLOR_PREFIXES.forEach(d => pre.appendChild(el('button', { class:d.p === colorPrefix ? 'on' : '', text:d.p + '-', onclick:() => { colorPrefix = d.p; render(); } })));
+      card.appendChild(pre);
+    }
+    const sw = el('div', { class:'swatches' });
+    items.forEach(it => sw.appendChild(swatch(it[0], it[1], q ? it[0] : it[0].slice(((COLOR_PREFIXES.find(d => d.p === colorPrefix) || COLOR_PREFIXES[0]).p).length + 1))));
+    card.appendChild(sw);
+    wrap.appendChild(card);
+  }
+
+  /* 2) Base palette (hex) */
+  const pal = el('div', { class:'section' });
+  let pcount = 0;
+  const rows = [];
+  PALETTE_NAMES.forEach(name => {
+    const list = paletteShades(name).filter(s => !q || (name + '-' + s[0]).includes(q) || s[1].includes(q));
+    if (!list.length) return;
+    pcount += list.length;
+    const row = el('div', { class:'color-row' }, [el('h4', { text:name })]);
+    const sw = el('div', { class:'swatches' });
+    list.forEach(s => sw.appendChild(swatch(s[1], s[1], s[0] + ' · ' + s[1])));
+    row.appendChild(sw);
+    rows.push(row);
+  });
+  if (rows.length) {
+    any = true;
+    pal.appendChild(el('div', { class:'section-head' }, [el('h3', { text:'Base palette (hex)' }, [el('small', { text:'(' + pcount + ')' })])]));
+    pal.appendChild(el('p', { class:'desc', text:'Bootstrap এর মূল রঙের প্যালেট (১০০–৯০০ ধাপ)। এগুলো সরাসরি ক্লাস নয় — Sass এ $blue-500 হিসেবে বা নিজের CSS এ hex কোড হিসেবে ব্যবহার হয়। ক্লিক করলে hex কোড কপি হবে।' }));
+    rows.forEach(r => pal.appendChild(r));
+    wrap.appendChild(pal);
+  }
+  return any ? wrap : null;
+}
+
+/* ---------- State ---------- */
+let colorPrefix = 'text';
+let query = '';
+const main = document.getElementById('main');
+const nav = document.getElementById('nav');
+const toastEl = document.getElementById('toast');
+let toastTimer, navObserver;
+
+/* ---------- Copy ---------- */
+function copyText(text) {
+  const done = () => toast(text.length > 52 ? text.slice(0, 49) + '…' : text);
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+  } else fallback(text, done);
+}
+function fallback(text, cb) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); cb(); } catch (e) { toast('Copy failed'); }
+  ta.remove();
+}
+function toast(t) {
+  toastEl.textContent = '✓ Copied: ' + t;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1400);
+}
+function flash(e) { e.classList.add('copied'); setTimeout(() => e.classList.remove('copied'), 900); }
+
+function el(tag, attrs, children) {
+  attrs = attrs || {}; children = children || [];
+  const e = document.createElement(tag);
+  for (const k in attrs) {
+    if (k === 'class') e.className = attrs[k];
+    else if (k === 'text') e.textContent = attrs[k];
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]);
+    else e.setAttribute(k, attrs[k]);
+  }
+  [].concat(children).forEach(c => c && e.appendChild(c));
+  return e;
+}
+
+/* ---------- Render ---------- */
+function renderInstall() {
+  const wrap = el('section', { class:'group', id:'install' });
+  wrap.appendChild(el('h2', {}, [el('span', { class:'gic', text:'🚀' }), el('span', { text:'Installation' })]));
+  wrap.appendChild(el('p', { class:'gdesc', text:'Bootstrap চালু করার ধাপগুলো — যেকোনো কোড ব্লকে ক্লিক করলেই পুরোটা কপি হবে।' }));
+  const card = el('div', { class:'section' });
+  const tabs = el('div', { class:'tabs' });
+  const body = el('div');
+  card.append(tabs, body);
+  function show(i) {
+    [...tabs.children].forEach((b, j) => b.classList.toggle('on', i === j));
+    body.innerHTML = '';
+    const d = INSTALL[i];
+    body.appendChild(el('p', { class:'desc', text:d.bn }));
+    d.steps.forEach(s => {
+      const c = el('div', { class:'code', text:s[2] });
+      c.addEventListener('click', () => { copyText(s[2]); flash(c); });
+      body.appendChild(el('div', { class:'step' }, [el('h4', {}, [el('span', { text:s[0] }), el('em', { text:s[1] })]), c]));
+    });
+    if (d.note) body.appendChild(el('p', { class:'note', text:'ℹ️ ' + d.note }));
+  }
+  INSTALL.forEach((d, i) => tabs.appendChild(el('button', { text:d.tab, onclick:() => show(i) })));
+  show(0);
+  wrap.appendChild(card);
+  return wrap;
+}
+
+function chipSection(s, q) {
+  const list = q ? s.c.filter(x => x.toLowerCase().includes(q)) : s.c;
+  if (!list.length) return null;
+  const d = s.d || '';
+  const head = el('div', { class:'section-head' }, [
+    el('h3', { text:s.t }, [el('small', { text:'(' + list.length + ')' })]),
+    el('button', { class:'copy-all', text:'Copy all', onclick:() => copyText(list.join(' ')) })
+  ]);
+  const chips = el('div', { class:'chips' });
+  list.forEach(c => {
+    const b = el('button', { class:'chip', text:c, title:d });
+    b.addEventListener('click', () => { copyText(c); flash(b); });
+    chips.appendChild(b);
+  });
+  const nodes = [head];
+  if (d) nodes.push(el('p', { class:'desc', text:d }));
+  nodes.push(chips);
+  return el('div', { class:'section' }, nodes);
+}
+
+
+function render() {
+  const q = query.trim().toLowerCase();
+  main.innerHTML = '';
+  let total = 0;
+  if (!q) { main.appendChild(renderHero()); main.appendChild(renderInstall()); }
+  const frag = [];
+  GROUPS.forEach(g => {
+    let count = 0;
+    const body = [];
+    if (g.custom === 'colors') {
+      const node = renderColors(q);
+      if (node) { body.push(node); count = 1; }
+    } else {
+      g.sections.forEach(s => {
+        const node = chipSection(s, q);
+        if (node) { body.push(node); count += q ? s.c.filter(x => x.toLowerCase().includes(q)).length : s.c.length; }
+      });
+    }
+    if (!body.length) return;
+    total += count;
+    const wrap = el('section', { class:'group', id:g.id });
+    wrap.append(
+      el('h2', {}, [el('span', { class:'gic', text:GICON[g.id] || '•' }), el('span', { text:g.title })]),
+      el('p', { class:'gdesc', text:g.desc || '' }),
+      ...body
+    );
+    frag.push(wrap);
+  });
+  if (q) main.appendChild(el('p', { class:'results-line', text: total ? 'Showing results for “' + query.trim() + '”' : '' }));
+  frag.forEach(f => main.appendChild(f));
+  if (q && !total) main.appendChild(el('div', { class:'empty', text:'No classes found 😕 — কিছু পাওয়া যায়নি, অন্য শব্দ দিয়ে খুঁজুন।' }));
+  renderNav(q);
+}
+
+function renderNav(q) {
+  nav.innerHTML = '';
+  nav.appendChild(el('p', { class:'nav-title', text:'Browse' }));
+  const link = (id, ic, name, count) => el('a', { href:'#' + id, 'data-id':id, onclick:() => nav.classList.remove('open') },
+    [el('span', { class:'ic', text:ic }), el('span', { class:'nm', text:name }), el('small', { text:count })]);
+  if (!q) nav.appendChild(link('install', '🚀', 'Installation', String(INSTALL.length)));
+  GROUPS.forEach(g => {
+    if (!document.getElementById(g.id)) return;
+    const n = g.sections ? g.sections.reduce((a, s) => a + s.c.length, 0) : COLOR_COUNT;
+    nav.appendChild(link(g.id, GICON[g.id] || '•', g.title, String(n)));
+  });
+  if (navObserver) navObserver.disconnect();
+  if ('IntersectionObserver' in window) {
+    navObserver = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          nav.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.id === en.target.id));
+        }
+      });
+    }, { rootMargin:'-20% 0px -70% 0px' });
+    main.querySelectorAll('.group').forEach(g => navObserver.observe(g));
+  }
+}
+
+/* ---------- Events ---------- */
+document.getElementById('search').addEventListener('input', e => { query = e.target.value; render(); });
+document.getElementById('menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  themeBtn.textContent = t === 'dark' ? '🌙' : '☀️';
+}
+themeBtn.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('bs-theme', next); } catch (e) {}
+});
+(function initTheme() {
+  let t = 'dark';
+  try { t = localStorage.getItem('bs-theme') || 'dark'; } catch (e) {}
+  applyTheme(t);
+})();
+document.addEventListener('keydown', e => {
+  const s = document.getElementById('search');
+  if (e.key === '/' && document.activeElement !== s) { e.preventDefault(); s.focus(); }
+  if (e.key === 'Escape' && document.activeElement === s) { s.value = ''; query = ''; render(); s.blur(); }
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- Custom cursor effect ---------- */
+(function cursorFX() {
+  if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const root = document.documentElement;
+  root.classList.add('has-cursor');
+  const dot = el('div', { class:'cur-dot' });
+  const ring = el('div', { class:'cur-ring' });
+  const glow = el('div', { class:'cur-glow' });
+  document.body.append(glow, ring, dot);
+  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my, gx = mx, gy = my, last = 0, seen = false;
+  addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (!seen) { seen = true; rx = gx = mx; ry = gy = my; root.classList.add('cursor-on'); }
+    dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0) translate(-50%,-50%)';
+    const t = performance.now();
+    if (t - last > 45) { last = t; spark(mx, my); }
+  });
+  function spark(x, y) {
+    const s = el('i', { class:'spark' });
+    s.style.left = x + 'px'; s.style.top = y + 'px';
+    s.style.setProperty('--dx', (Math.random() * 34 - 17) + 'px');
+    s.style.setProperty('--dy', (Math.random() * 34 - 4) + 'px');
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 700);
+  }
+  (function loop() {
+    rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+    gx += (mx - gx) * 0.07; gy += (my - gy) * 0.07;
+    ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0) translate(-50%,-50%)';
+    glow.style.transform = 'translate3d(' + gx + 'px,' + gy + 'px,0) translate(-50%,-50%)';
+    requestAnimationFrame(loop);
+  })();
+  document.addEventListener('mouseover', e => {
+    ring.classList.toggle('big', !!e.target.closest('button,a,.code,.chip,.swatch,label'));
+    ring.classList.toggle('text', !!e.target.closest('input'));
+  });
+  document.addEventListener('mousedown', () => ring.classList.add('down'));
+  document.addEventListener('mouseup', () => ring.classList.remove('down'));
+  document.addEventListener('click', e => {
+    const r = el('div', { class:'ripple' });
+    r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+    document.body.appendChild(r);
+    setTimeout(() => r.remove(), 650);
+  });
+  document.documentElement.addEventListener('mouseleave', () => root.classList.remove('cursor-on'));
+  document.documentElement.addEventListener('mouseenter', () => { if (seen) root.classList.add('cursor-on'); });
+})();
+
+render();
+</script>
+</body>
+</html>
